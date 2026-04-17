@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>水果图鉴｜中·西·拼音对照卡（三端适配）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fef9e6 0%, #fff4e0 100%);
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 1rem;
+            color: #2d3e2b;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 248, 235, 0.8);
+            border-radius: 2rem;
+            padding: 1.5rem 1.2rem 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(2px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: clamp(1.6rem, 6vw, 2.8rem);
+            background: linear-gradient(135deg, #f7b42c, #fc575e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .sub {
+            font-size: 0.95rem;
+            color: #b46f3a;
+            background: #fff0db;
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            margin-top: 0.6rem;
+        }
+
+        .fruit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .fruit-card {
+            background: #ffffffea;
+            border-radius: 1.8rem;
+            overflow: hidden;
+            box-shadow: 0 12px 20px -10px rgba(0, 0, 0, 0.15);
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 205, 130, 0.6);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fruit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 28px -12px rgba(0, 0, 0, 0.2);
+            border-color: #ffbc6e;
+        }
+
+        .img-wrapper {
+            background: #faf2e2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1 / 1;
+            padding: 1rem;
+            border-bottom: 2px solid #ffe0b5;
+        }
+
+        .fruit-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.2s;
+        }
+
+        .fruit-card:hover .fruit-img {
+            transform: scale(1.02);
+        }
+
+        .img-error {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            color: #bc8a5a;
+        }
+
+        .img-error .big-emoji {
+            font-size: 2.8rem;
+        }
+
+        .card-info {
+            padding: 1rem 0.8rem 1.2rem;
+            text-align: center;
+            flex: 1;
+        }
+
+        .fruit-name-cn {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #4a2e1e;
+        }
+
+        .pinyin {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #e67e22;
+            background: #ffefdb;
+            display: inline-block;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            margin: 0.5rem 0;
+        }
+
+        .spanish {
+            background: #ffe0b5;
+            padding: 0.5rem 0.7rem;
+            border-radius: 2rem;
+            margin-top: 0.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #b64926;
+            border: 1px solid #ffcd94;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 0.5rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .fruit-grid {
+                gap: 1rem;
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+            .fruit-name-cn {
+                font-size: 1.4rem;
+            }
+            .pinyin, .spanish {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fruit-grid {
+                grid-template-columns: 1fr;
+            }
+            .img-wrapper {
+                aspect-ratio: 4/3;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🍍 水果小词典 🍇</h1>
+        <div class="sub">中文 · 拼音 · Español</div>
+    </div>
+    <div class="fruit-grid" id="fruitGrid"></div>
+</div>
+<script>
+    const fruitsData = [
+        { cn: "香蕉", pinyin: "xiāng jiāo", es: "plátano", imgFile: "香蕉.jpg" },
+        { cn: "苹果", pinyin: "píng guǒ", es: "manzana", imgFile: "苹果.jpg" },
+        { cn: "橙子", pinyin: "chéng zi", es: "naranja", imgFile: "橙子.jpg" },
+        { cn: "芒果", pinyin: "máng guǒ", es: "mango", imgFile: "芒果.jpg" },
+        { cn: "菠萝", pinyin: "bō luó", es: "piña", imgFile: "菠萝.jpg" },
+        { cn: "葡萄", pinyin: "pú tao", es: "uva", imgFile: "葡萄.jpg" },
+        { cn: "柠檬", pinyin: "níng méng", es: "limón", imgFile: "柠檬.jpg" },
+        { cn: "梨", pinyin: "lí", es: "pera", imgFile: "梨.jpg" }
+    ];
+    const grid = document.getElementById('fruitGrid');
+    function handleError(img, cn) {
+        if (img.getAttribute('data-error')) return;
+        img.setAttribute('data-error', 'true');
+        const wrapper = img.parentNode;
+        const placeholder = document.createElement('div');
+        placeholder.className = 'img-error';
+        const emojiMap = { "香蕉":"🍌","苹果":"🍎","橙子":"🍊","芒果":"🥭","菠萝":"🍍","葡萄":"🍇","柠檬":"🍋","梨":"🍐" };
+        placeholder.innerHTML = `<div class="big-emoji">${emojiMap[cn]||'🍉'}</div><small>⚠️ 未找到 ${cn}.jpg</small>`;
+        img.style.display = 'none';
+        wrapper.appendChild(placeholder);
+    }
+    fruitsData.forEach(f => {
+        const card = document.createElement('div');
+        card.className = 'fruit-card';
+        const imgWrap = document.createElement('div');
+        imgWrap.className = 'img-wrapper';
+        const img = document.createElement('img');
+        img.className = 'fruit-img';
+        img.src = f.imgFile;
+        img.alt = f.cn;
+        img.onerror = () => handleError(img, f.cn);
+        imgWrap.appendChild(img);
+        const info = document.createElement('div');
+        info.className = 'card-info';
+        info.innerHTML = `<div class="fruit-name-cn">${f.cn}</div><div class="pinyin">${f.pinyin}</div><div class="spanish"><span>🇪🇸</span><span>${f.es}</span></div>`;
+        card.appendChild(imgWrap);
+        card.appendChild(info);
+        grid.appendChild(card);
+    });
+</script>
+</body>
+</html>
